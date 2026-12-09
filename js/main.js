@@ -1849,11 +1849,13 @@
       });
     });
 
+    const isMobile = window.innerWidth <= 768;
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            const delay = Number(entry.target.dataset.delay || 0);
+            const rawDelay = Number(entry.target.dataset.delay || 0);
+            const delay = isMobile ? Math.min(rawDelay, 90) : rawDelay;
             setTimeout(() => {
               entry.target.classList.add("is-revealed");
             }, delay);
@@ -1861,7 +1863,7 @@
           }
         });
       },
-      { threshold: 0.14, rootMargin: "0px 0px -40px 0px" }
+      { threshold: 0.01, rootMargin: "0px 0px 100px 0px" }
     );
 
     document.querySelectorAll("[data-reveal], .split-title").forEach((el) => {

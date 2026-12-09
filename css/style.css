@@ -2759,6 +2759,7 @@ body.cursor-active .custom-cursor__cursor-two {
 .author-avatar {
   width: 58px;
   height: 58px;
+  flex-shrink: 0;
   border-radius: 50%;
   background: linear-gradient(135deg, var(--gotur-base), var(--gotur-primary));
   color: var(--gotur-white);
@@ -2853,6 +2854,7 @@ body.cursor-active .custom-cursor__cursor-two {
   position: relative;
   z-index: 2;
   color: var(--gotur-white);
+  min-width: 0;
 }
 
 .cta-three__pill {
@@ -2928,6 +2930,7 @@ body.cursor-active .custom-cursor__cursor-two {
   align-items: center;
   justify-content: center;
   min-height: 360px;
+  min-width: 0;
 }
 
 .cta-three__orange-circle {
@@ -4509,40 +4512,57 @@ body.cursor-active .custom-cursor__cursor-two {
 }
 
 @media (max-width: 768px) {
-  .top-one__info {
-    gap: 12px;
-    font-size: 12.5px;
+  .container {
+    padding: 0 16px;
   }
+  .sec-title {
+    margin-bottom: 26px;
+  }
+  .sec-title__tagline {
+    font-size: 22px;
+    padding: 6px 15px 4px;
+    margin-bottom: 8px;
+  }
+  .sec-title__title {
+    font-size: clamp(26px, 6.8vw, 34px);
+    line-height: 1.16;
+  }
+
+  /* 1. Compact Header preserving curved pill aesthetic */
   .main-header {
-    height: 76px;
+    height: 68px;
   }
   .main-header__inner {
     gap: 8px;
     padding-right: 12px;
   }
   .main-header__logo-pill {
-    height: 76px;
-    padding: 0 18px 0 14px;
+    height: 68px;
+    padding: 0 18px 0 12px;
+    border-radius: 0 42px 42px 0;
+  }
+  .brand-mark {
+    gap: 8px;
   }
   .brand-mark__svg {
-    width: 38px;
-    height: 38px;
+    width: 36px;
+    height: 36px;
   }
   .brand-custom-logo {
-    height: 48px !important;
+    height: 44px !important;
   }
   .brand-mark__name {
-    font-size: 16px;
+    font-size: 15.5px;
   }
   .brand-mark__sub {
-    font-size: 10px;
+    font-size: 9.5px;
   }
   .main-header__nav {
     margin-left: auto;
   }
   .main-header__actions {
     margin-left: 0;
-    gap: 8px;
+    gap: 7px;
   }
   .header-icon-btn {
     width: 36px;
@@ -4559,88 +4579,742 @@ body.cursor-active .custom-cursor__cursor-two {
   }
   .mobile-nav__toggler {
     margin-right: 0;
-    width: 38px;
-    height: 38px;
+    width: 36px;
+    height: 36px;
+    font-size: 17px;
     flex-shrink: 0;
   }
   .main-header__call-pill {
     display: none;
   }
+
+  /* 2. Hero — Desktop Signature Split Preserved (Beach Photo + Curved Arc + Semicircle Nav + Ribbons) */
   .main-slider-two {
-    min-height: 700px;
-    padding-bottom: 85px;
+    min-height: 525px;
+    padding-bottom: 58px;
+  }
+  .main-slider-two__bg {
+    background-position: 68% center;
   }
   .main-slider-two__arc {
-    width: 620px;
-    height: 760px;
-    left: -130px;
-    top: -60px;
+    width: 375px;
+    height: 470px;
+    left: -102px;
+    top: 64px;
+    background: rgba(243, 248, 246, 0.90);
+    backdrop-filter: blur(5px);
   }
-  .main-slider-two__content-wrap {
-    padding: 80px 0 60px;
-    min-height: 540px;
+  .hero-decor__flight {
+    display: block;
+    width: 132px;
+    top: 14px;
+    left: auto;
+    right: 16px;
   }
-  .hero-vertical-nav {
-    display: none;
-  }
-  .hero-decor__flight,
   .hero-decor__palm {
     display: none;
   }
+  .main-slider-two__ribbons {
+    width: 96px;
+    height: 124px;
+    right: 10px;
+    bottom: -16px;
+  }
+  .hero-vertical-nav {
+    display: flex;
+    width: 108px;
+    height: 108px;
+    right: -54px;
+    top: 43%;
+    padding-left: 15px;
+    gap: 6px;
+  }
+  .hero-vertical-nav__line {
+    height: 12px;
+    margin-left: 14px;
+  }
+  .hero-vertical-nav__btn {
+    width: 28px;
+    height: 28px;
+    font-size: 11px;
+  }
+  .main-slider-two__content-wrap {
+    padding: 82px 0 36px;
+    min-height: 440px;
+    align-items: flex-end;
+  }
+  .main-slider-two__content {
+    max-width: 256px;
+  }
+  .main-slider-two__tagline {
+    font-size: 22px;
+    padding: 5px 13px 4px;
+    margin-bottom: 10px;
+  }
+  .main-slider-two__title {
+    font-size: 31px;
+    line-height: 1.12;
+    margin-bottom: 10px;
+  }
+  .main-slider-two__desc {
+    font-size: 13px;
+    line-height: 1.48;
+    margin-bottom: 16px;
+    color: #2c332e;
+  }
+  .main-slider-two__cta-row {
+    gap: 8px;
+  }
+  .main-slider-two__cta-row .gotur-btn {
+    padding: 11px 18px;
+    font-size: 13.5px;
+  }
+  .hero-trust-chip {
+    padding: 7px 12px;
+    font-size: 11.5px;
+    gap: 6px;
+  }
+  .hero-slide-dots {
+    bottom: 50px;
+  }
+
+  /* 3. Floating Search Bar — Compact 2-Column Desktop Pill Feel */
+  .banner-form-section {
+    margin-top: -38px;
+    padding-bottom: 16px;
+  }
   .banner-form {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 12px;
+    padding: 14px;
+    border-radius: 22px;
   }
-  .destinations-grid,
-  .about-five__features,
-  .packages-track.is-grid,
-  .footer-main {
-    grid-template-columns: 1fr;
+  .banner-form__field {
+    gap: 8px;
+    padding-bottom: 8px;
   }
-  .listing-card-four {
-    flex: 0 0 86%;
+  .banner-form__icon {
+    width: 32px;
+    height: 32px;
+    font-size: 13px;
   }
-  .cta-two__circle {
-    width: 310px;
-    height: 310px;
+  .banner-form__control label {
+    font-size: 11.5px;
   }
-  .cta-two__photo-frame {
-    width: 254px;
-    height: 254px;
+  .banner-form__control select,
+  .banner-form__control input {
+    font-size: 12.5px;
   }
-  .cta-two__card {
-    padding: 30px 22px;
+  .traveler-stepper {
+    gap: 6px;
   }
-  .time-wepper {
-    grid-template-columns: repeat(2, 1fr);
+  .traveler-stepper button {
+    width: 24px;
+    height: 24px;
   }
-  .trust-strip-grid {
-    grid-template-columns: repeat(2, 1fr);
+  .banner-form__submit {
+    padding: 12px 20px;
+    font-size: 14px;
   }
-  .trending-showcase__main {
-    height: 300px;
+
+  /* 4. Popular Destinations — 2x2 Tear-Drop Arch Grid (Mirrors Desktop Multi-Column Rhythm) */
+  .popular-destination {
+    padding: 46px 0 54px;
   }
-  .cta-three__box {
-    padding: 36px 24px;
+  .destinations-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
   }
-  .blog-two-card--horizontal {
-    flex-direction: column;
+  .destinations-card__thumb {
+    height: 192px;
+    border-radius: 74px 0 74px 74px;
   }
-  .blog-two-card--horizontal .blog-two-card__image {
+  .destinations-card:hover .destinations-card__thumb {
+    border-radius: 74px;
+  }
+  .destinations-card__overlay {
+    padding: 12px 8px;
+  }
+  .destinations-card__pill {
+    font-size: 10px;
+    padding: 4px 8px;
+  }
+  .destinations-card__title {
+    font-size: 24px;
+    margin-top: 10px;
+  }
+
+  /* 5. About — Proportional Collage + 2-Column Side-by-Side Feature Cards */
+  .about-five {
+    padding: 54px 0;
+  }
+  .about-five__grid {
+    gap: 28px;
+  }
+  .about-five__collage {
+    padding-bottom: 44px;
+    padding-right: 12px;
+    max-width: 358px;
+    margin: 0 auto;
     width: 100%;
-    height: 220px;
   }
-  .scroll-top {
-    right: 16px;
-    bottom: 16px;
-    width: 52px;
-    height: 52px;
+  .about-five__img-main {
+    width: 78%;
+    height: 235px;
+    border-radius: 22px 76px 22px 22px;
   }
-  .scroll-top__svg {
-    width: 52px;
-    height: 52px;
+  .about-five__img-secondary {
+    width: 52%;
+    height: 152px;
+    border-radius: 62px 18px 18px 18px;
+    border-width: 5px;
   }
-  .scroll-top__inner {
+  .video-popup-btn {
+    width: 60px;
+    height: 60px;
+    font-size: 18px;
+    border-width: 4px;
+    left: 46%;
+    top: 58%;
+  }
+  .about-five__exp-badge {
+    top: 10px;
+    right: 4px;
+    padding: 10px 13px;
+    border-radius: 14px;
+    gap: 8px;
+  }
+  .about-five__exp-num {
+    font-size: 22px;
+  }
+  .about-five__exp-label {
+    font-size: 10.5px;
+  }
+  .about-five__text {
+    font-size: 14.5px;
+    margin-bottom: 20px;
+  }
+  .about-five__features {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+  .about-feature-item {
+    flex-direction: column;
+    padding: 14px 12px;
+    gap: 8px;
+    border-radius: 14px;
+  }
+  .about-feature-item__icon {
     width: 38px;
     height: 38px;
+    font-size: 16px;
+    border-radius: 10px;
+  }
+  .about-feature-item h4 {
+    font-size: 13.5px;
+    line-height: 1.25;
+  }
+  .about-feature-item p {
+    font-size: 12px;
+    line-height: 1.42;
+  }
+  .about-five__cta-row {
+    gap: 10px;
+  }
+  .about-five__cta-row .gotur-btn {
+    padding: 12px 20px;
+    font-size: 14px;
+  }
+  .google-verify-link {
+    padding: 10px 14px;
+    font-size: 12.5px;
+  }
+
+  /* 6. Feature Packages — Single-Row Scrollable Filter Bar + Crisp Carousel Peek */
+  .feature-package {
+    padding: 54px 0;
+  }
+  .section-header-row {
+    margin-bottom: 18px;
+    gap: 12px;
+    align-items: center;
+  }
+  .carousel-circle-btn {
+    width: 42px;
+    height: 42px;
+    font-size: 14px;
+  }
+  .package-filter-bar {
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .package-filters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    width: 100%;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+  .package-filters::-webkit-scrollbar {
+    display: none;
+  }
+  .filter-pill {
+    padding: 8px 14px;
+    font-size: 12.5px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .view-mode-btn {
+    padding: 8px 14px;
+    font-size: 12.5px;
+  }
+  .packages-track {
+    gap: 16px;
+  }
+  .packages-track.is-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .listing-card-four {
+    flex: 0 0 82%;
+    min-width: 268px;
+  }
+  .listing-card-four__image {
+    height: 192px;
+  }
+  .listing-card-four__content {
+    padding: 16px;
+  }
+  .listing-card-four__title {
+    font-size: 16.5px;
+  }
+  .card-detail-btn {
+    padding: 9px 12px;
+    font-size: 12.5px;
+    white-space: nowrap;
+  }
+  .card-book-btn {
+    padding: 9px 14px;
+    font-size: 12.5px;
+    white-space: nowrap;
+  }
+
+  /* 7. CTA Two — Compact Visual + Exact 4-In-A-Row Green Countdown Tiles */
+  .cta-two {
+    padding: 50px 0;
+    background-attachment: scroll;
+  }
+  .cta-two__grid {
+    gap: 26px;
+  }
+  .cta-two__visual {
+    min-height: 260px;
+  }
+  .cta-two__circle {
+    width: 238px;
+    height: 238px;
+  }
+  .cta-two__circle::before {
+    inset: -14px;
+  }
+  .cta-two__photo-frame {
+    width: 196px;
+    height: 196px;
+    border-width: 5px;
+  }
+  .cta-two__starburst {
+    width: 82px;
+    height: 82px;
+    font-size: 11px;
+    top: 4px;
+    right: -4px;
+    border-width: 3px;
+  }
+  .cta-two__starburst small {
+    font-size: 16px;
+  }
+  .cta-two__fleet-pill {
+    bottom: 2px;
+    left: 0;
+    padding: 8px 14px;
+    font-size: 11.5px;
+  }
+  .cta-two__card {
+    padding: 24px 18px;
+    border-radius: 22px;
+  }
+  .cta-two__desc {
+    font-size: 14px;
+    margin-bottom: 18px;
+  }
+  .time-wepper {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 22px;
+  }
+  .time-tile {
+    padding: 11px 4px;
+    border-radius: 12px;
+  }
+  .time-tile__num {
+    font-size: 22px;
+  }
+  .time-tile__label {
+    font-size: 9.5px;
+    letter-spacing: 0.06em;
+  }
+  .cta-two__card .gotur-btn {
+    padding: 12px 18px;
+    font-size: 13.5px;
+  }
+
+  /* 8. Trust Strip — Compact 3x2 Horizontal Ribbon */
+  .client-carousel {
+    padding: 36px 0;
+  }
+  .client-carousel__header {
+    margin-bottom: 20px;
+    gap: 10px;
+  }
+  .client-carousel__title {
+    font-size: 14px;
+  }
+  .trust-strip-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .trust-badge-item {
+    padding: 13px 8px;
+    border-radius: 12px;
+    gap: 6px;
+  }
+  .trust-badge-item i {
+    font-size: 19px;
+  }
+  .trust-badge-item strong {
+    font-size: 11px;
+    line-height: 1.2;
+  }
+
+  /* 9. Trending Destinations — 2x2 Compact Tab Grid + Showcase */
+  .destination-three {
+    padding: 54px 0;
+  }
+  .destination-three__grid {
+    gap: 20px;
+  }
+  #trending-tabs-list {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px !important;
+  }
+  .trending-tab-btn {
+    padding: 12px 12px;
+    border-radius: 14px;
+    gap: 8px;
+    align-items: flex-start;
+  }
+  .trending-tab-btn:hover,
+  .trending-tab-btn.is-active {
+    transform: none;
+  }
+  .trending-tab-btn__title {
+    font-size: 13.5px;
+    line-height: 1.25;
+  }
+  .trending-tab-btn__sub {
+    font-size: 11px;
+    line-height: 1.3;
+  }
+  .trending-tab-btn__arrow {
+    display: none;
+  }
+  .trending-booking-banner {
+    padding: 16px;
+    gap: 12px;
+    border-radius: 16px;
+  }
+  .trending-booking-banner h4 {
+    font-size: 15px;
+  }
+  .trending-booking-banner p {
+    font-size: 12px;
+    line-height: 1.35;
+  }
+  .trending-showcase__main {
+    height: 240px;
+    border-radius: 20px;
+  }
+  .trending-stat-pill {
+    padding: 7px 12px;
+    font-size: 12px;
+  }
+  .trending-showcase__open {
+    width: 44px;
+    height: 44px;
+    top: 14px;
+    right: 14px;
+    font-size: 15px;
+  }
+  .trending-thumbs {
+    gap: 8px;
+  }
+  .trending-thumb {
+    height: 66px;
+    border-radius: 12px;
+  }
+
+  /* 10. Testimonials — Scaled Organic Blobs + Crisp Quote Card */
+  .about-testimonials {
+    padding: 54px 0;
+  }
+  .testimonials-grid {
+    gap: 28px;
+  }
+  .testimonials-visual {
+    min-height: 290px;
+  }
+  .blob-green {
+    width: 248px;
+    height: 248px;
+  }
+  .blob-cream {
+    width: 236px;
+    height: 236px;
+    transform: translate(12px, 10px);
+  }
+  .testimonials-photo-stack {
+    width: 218px;
+    height: 246px;
+    border-width: 5px;
+  }
+  .google-rating-float {
+    padding: 10px 14px;
+    border-radius: 14px;
+    gap: 10px;
+    bottom: 4px;
+    right: 6px;
+  }
+  .google-rating-float__score {
+    font-size: 22px;
+  }
+  .google-rating-float__label {
+    font-size: 11px;
+  }
+  .testimonial-card {
+    padding: 24px 18px;
+    border-radius: 20px;
+  }
+  .testimonial-card__quote {
+    font-size: 15px;
+    margin-bottom: 18px;
+  }
+  .author-avatar {
+    width: 46px;
+    height: 46px;
+    font-size: 15px;
+  }
+  .author-info h4 {
+    font-size: 15.5px;
+  }
+  .testimonial-quote-mark {
+    font-size: 36px;
+  }
+
+  /* 11. CTA Three — ZERO CLIPPING + Exact Desktop Composition Scaled */
+  .cta-three {
+    padding: 10px 0 54px;
+  }
+  .cta-three__box {
+    padding: 28px 18px;
+    border-radius: 24px;
+    gap: 26px;
+  }
+  .cta-three__pill {
+    font-size: 22px;
+    padding: 4px 14px 3px;
+  }
+  .cta-three__title {
+    font-size: 24px;
+    line-height: 1.2;
+    margin-bottom: 10px;
+  }
+  .cta-three__desc {
+    font-size: 13.5px;
+    margin-bottom: 18px;
+  }
+  .cta-three__form {
+    width: 100%;
+    max-width: 100%;
+    padding: 5px 6px 5px 14px;
+  }
+  .cta-three__form input {
+    font-size: 13.5px;
+  }
+  .cta-three__form button {
+    width: 42px;
+    height: 42px;
+    font-size: 15px;
+  }
+  .cta-three__visual {
+    min-height: 235px;
+    width: 100%;
+  }
+  .cta-three__orange-circle {
+    width: 215px;
+    height: 215px;
+  }
+  .cta-three__tilted-card {
+    width: 126px;
+    height: 156px;
+    border-width: 4px;
+    border-radius: 16px;
+    transform: rotate(-7deg) translate(-6px, 8px);
+  }
+  .cta-three__phone-mock {
+    width: 158px;
+    padding: 6px;
+    border-radius: 20px;
+    transform: rotate(4deg) translateX(-10px);
+  }
+  .phone-mock__header {
+    padding: 8px 10px;
+    font-size: 10px;
+  }
+  .phone-mock__body {
+    padding: 8px;
+  }
+  .phone-mock__img {
+    height: 64px;
+    margin-bottom: 6px;
+  }
+  .phone-mock__title {
+    font-size: 11px;
+  }
+  .phone-mock__meta {
+    font-size: 9.5px;
+    margin-bottom: 7px;
+  }
+  .phone-mock__cta {
+    padding: 6px;
+    font-size: 10px;
+  }
+
+  /* 12. Blog & Dicas — Preserves Desktop Asymmetric Feel (1 Feature + 2 Compact Horizontal Rows) */
+  .blog-two {
+    padding: 16px 0 58px;
+  }
+  .blog-two__grid {
+    gap: 16px;
+  }
+  .blog-two__stack {
+    gap: 14px;
+  }
+  .blog-two-card__image {
+    height: 195px;
+  }
+  .blog-two-card__body {
+    padding: 18px;
+  }
+  .blog-two-card__title {
+    font-size: 17px;
+    margin-bottom: 8px;
+  }
+  .blog-two-card__excerpt {
+    font-size: 13.5px;
+    margin-bottom: 12px;
+  }
+  .blog-two-card--horizontal {
+    flex-direction: row;
+  }
+  .blog-two-card--horizontal .blog-two-card__image {
+    width: 118px;
+    min-height: 126px;
+    height: auto;
+  }
+  .blog-two-card--horizontal .blog-two-card__date {
+    top: 8px;
+    left: 8px;
+    padding: 5px 8px;
+    font-size: 10.5px;
+    border-radius: 8px;
+  }
+  .blog-two-card--horizontal .blog-two-card__body {
+    padding: 12px 14px;
+  }
+  .blog-two-card--horizontal .blog-two-card__meta {
+    gap: 10px;
+    font-size: 11px;
+    margin-bottom: 5px;
+  }
+  .blog-two-card--horizontal .blog-two-card__title {
+    font-size: 14px;
+    line-height: 1.28;
+    margin-bottom: 6px;
+  }
+  .blog-two-card--horizontal .blog-two-card__excerpt {
+    display: none;
+  }
+  .blog-two-card--horizontal .blog-two-card__readmore {
+    font-size: 12px;
+  }
+
+  /* 13. Footer — Compact Multi-Column Destinations + Safe Bottom Clearance */
+  .footer-top {
+    padding: 32px 0 24px;
+    gap: 18px;
+  }
+  .footer-contact-blocks {
+    gap: 16px;
+  }
+  .footer-contact-item__icon {
+    width: 42px;
+    height: 42px;
+    font-size: 17px;
+  }
+  .footer-contact-item strong {
+    font-size: 14.5px;
+  }
+  .footer-main {
+    padding: 34px 0 32px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 16px;
+  }
+  .footer-main > div:first-child,
+  .footer-main > div:last-child {
+    grid-column: 1 / -1;
+  }
+  .footer-col__title {
+    font-size: 16.5px;
+    margin-bottom: 14px;
+  }
+  .footer-links li {
+    margin-bottom: 8px;
+  }
+  .footer-links button {
+    font-size: 13px;
+  }
+  .footer-bottom {
+    padding: 18px 0 76px;
+  }
+  .footer-bottom p {
+    font-size: 12.5px;
+  }
+
+  .scroll-top {
+    right: 14px;
+    bottom: 14px;
+    width: 48px;
+    height: 48px;
+  }
+  .scroll-top__svg {
+    width: 48px;
+    height: 48px;
+  }
+  .scroll-top__inner {
+    width: 36px;
+    height: 36px;
+    font-size: 14px;
   }
 }
