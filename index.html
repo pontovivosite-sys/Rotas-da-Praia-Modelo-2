@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rota das Praias || Passeios Privativos &amp; Transfer Aeroporto em Natal/RN</title>
+  <link rel="icon" type="image/png" href="assets/img/logo-rota-das-praias.png">
+  <meta name="description" content="Rota das Praias — Agência de passeios privativos e transfer aeroporto 24h em Natal, Rio Grande do Norte, com o guia credenciado Maycsom. Praia da Pipa, Genipabu, Maracajaú, Litoral Sul, Rio do Fogo, São Miguel do Gostoso, Galinhos, Pureza e João Pessoa.">
+
+  <!-- Google Fonts: Plus Jakarta Sans + Just Another Hand (Exact Gotur Typography) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Just+Another+Hand&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600;1,700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="css/style.css?v=5">
+</head>
+<body>
+
+  <!-- ======================================================================
+       0. PRELOADER, CUSTOM DUAL CURSOR & SCROLL-TO-TOP PROGRESS RING
+       ====================================================================== -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__badge" data-brand-logo="preloader">
+      <img src="assets/img/logo-rota-das-praias.png" alt="Rota das Praias" class="brand-custom-logo brand-custom-logo--preloader">
+    </div>
+    <span class="preloader__text">Rota das Praias · Natal RN</span>
+  </div>
+
+  <div class="custom-cursor__cursor" aria-hidden="true"></div>
+  <div class="custom-cursor__cursor-two" aria-hidden="true"></div>
+
+  <button class="scroll-top" id="scroll-top" aria-label="Voltar ao topo">
+    <svg class="scroll-top__svg" viewBox="0 0 60 60">
+      <circle class="scroll-top__track" cx="30" cy="30" r="27"></circle>
+      <circle class="scroll-top__progress" id="scroll-progress-circle" cx="30" cy="30" r="27"></circle>
+    </svg>
+    <span class="scroll-top__inner"><i class="fas fa-arrow-up"></i></span>
+  </button>
+
+  <!-- ======================================================================
+       1. MAIN HEADER + STICKY CLONE (.main-header--two)
+       ====================================================================== -->
+  <header class="main-header">
+    <div class="main-header__inner">
+      <a href="#home" class="main-header__logo-pill" data-brand-logo="default">
+        <span class="brand-mark">
+          <img src="assets/img/logo-rota-das-praias.png" alt="Rota das Praias" class="brand-custom-logo" style="height:62px;">
+          <span class="brand-mark__text">
+            <span class="brand-mark__name">Rota das <em>Praias</em></span>
+            <span class="brand-mark__sub">Natal · RN</span>
+          </span>
+        </span>
+      </a>
+
+      <nav class="main-header__nav" aria-label="Navegação principal">
+        <ul class="main-menu__list">
+          <li><a href="#home" class="is-current">Início</a></li>
+          <li><a href="#destinos">Destinos</a></li>
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#roteiros">Roteiros</a></li>
+          <li><a href="#transfer">Transfer 24h</a></li>
+          <li><a href="#avaliacoes">Avaliações</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+
+        <div class="main-header__actions">
+          <button class="header-icon-btn js-open-search" type="button" aria-label="Buscar passeios">
+            <i class="fas fa-magnifying-glass"></i>
+          </button>
+          <button class="header-icon-btn js-wishlist-header" type="button" aria-label="Roteiros favoritos">
+            <i class="far fa-heart"></i>
+            <span class="wishlist-count">0</span>
+          </button>
+          <button class="header-account-btn js-open-account" type="button" aria-label="Minha Conta e Meus Pedidos">
+            <i class="far fa-user"></i>
+            <span class="header-account-btn__label">Minha Conta</span>
+            <span class="orders-count-badge hidden">0</span>
+          </button>
+        </div>
+      </nav>
+
+      <a href="https://wa.me/5584994254426?text=Ol%C3%A1%20Maycsom!%20Vim%20pelo%20site%20da%20Rota%20das%20Praias%20e%20gostaria%20de%20informacoes%20sobre%20passeios%20e%20transfer." target="_blank" rel="noopener" class="main-header__call-pill">
+        <span class="call-pill__icon"><i class="fab fa-whatsapp"></i></span>
+        <span class="call-pill__meta">
+          <span class="call-pill__label">Fale com Maycsom</span>
+          <span class="call-pill__number">(84) 99425-4426</span>
+        </span>
+      </a>
+
+      <button class="mobile-nav__toggler" type="button" aria-label="Abrir menu mobile">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Cloned Sticky Header (Slides smoothly down on scroll) -->
+  <header class="main-header main-header--sticky" id="sticky-header" aria-hidden="true">
+    <div class="main-header__inner">
+      <a href="#home" class="main-header__logo-pill" data-brand-logo="default">
+        <span class="brand-mark">
+          <img src="assets/img/logo-rota-das-praias.png" alt="Rota das Praias" class="brand-custom-logo" style="height:62px;">
+          <span class="brand-mark__text">
+            <span class="brand-mark__name">Rota das <em>Praias</em></span>
+            <span class="brand-mark__sub">Natal · RN</span>
+          </span>
+        </span>
+      </a>
+
+      <nav class="main-header__nav">
+        <ul class="main-menu__list">
+          <li><a href="#home">Início</a></li>
+          <li><a href="#destinos">Destinos</a></li>
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#roteiros">Roteiros</a></li>
+          <li><a href="#transfer">Transfer 24h</a></li>
+          <li><a href="#avaliacoes">Avaliações</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+
+        <div class="main-header__actions">
+          <button class="header-icon-btn js-open-search" type="button" aria-label="Buscar passeios">
+            <i class="fas fa-magnifying-glass"></i>
+          </button>
+          <button class="header-icon-btn js-wishlist-header" type="button" aria-label="Roteiros favoritos">
+            <i class="far fa-heart"></i>
+            <span class="wishlist-count">0</span>
+          </button>
+          <button class="header-account-btn js-open-account" type="button" aria-label="Minha Conta e Meus Pedidos">
+            <i class="far fa-user"></i>
+            <span class="header-account-btn__label">Minha Conta</span>
+            <span class="orders-count-badge hidden">0</span>
+          </button>
+        </div>
+      </nav>
+
+      <a href="https://wa.me/5584994254426" target="_blank" rel="noopener" class="main-header__call-pill">
+        <span class="call-pill__icon"><i class="fab fa-whatsapp"></i></span>
+        <span class="call-pill__meta">
+          <span class="call-pill__label">WhatsApp 24h</span>
+          <span class="call-pill__number">(84) 99425-4426</span>
+        </span>
+      </a>
+
+      <button class="mobile-nav__toggler" type="button" aria-label="Abrir menu mobile">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- ======================================================================
+       3. HERO SLIDER & FLOATING SEARCH BAR (.main-slider-two)
+       ====================================================================== -->
+  <section class="main-slider-two" id="home">
+    <!-- Full-Bleed Animated Ken Burns Slides -->
+    <div class="hero-slides" id="hero-slides"></div>
+
+    <!-- Signature Left Translucent Circular Arc Mask -->
+    <div class="main-slider-two__arc" aria-hidden="true"></div>
+
+    <!-- Decorative Dashed Flight Route & Orange Pin -->
+    <svg class="hero-decor__flight" viewBox="0 0 280 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M16 98C74 28 164 20 242 64" stroke="#63AB45" stroke-width="2.5" stroke-dasharray="7 7" stroke-linecap="round"/>
+      <circle cx="246" cy="68" r="9" fill="#F7921E"/>
+      <circle cx="246" cy="68" r="3.5" fill="#FFFFFF"/>
+      <path d="M138 24L154 31L139 39L142 31L138 24Z" fill="#63AB45"/>
+    </svg>
+
+    <!-- Decorative Bottom-Left Coastal Leaves & Suitcase Accent -->
+    <svg class="hero-decor__palm" viewBox="0 0 150 150" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M22 135C22 92 52 54 96 36C66 64 56 96 58 135H22Z" fill="#63AB45" fill-opacity="0.22"/>
+      <rect x="34" y="64" width="58" height="72" rx="14" fill="#F7921E"/>
+      <rect x="46" y="48" width="34" height="20" rx="6" stroke="#1D231F" stroke-width="5"/>
+      <line x1="50" y1="78" x2="50" y2="122" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" opacity="0.65"/>
+      <line x1="63" y1="78" x2="63" y2="122" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" opacity="0.65"/>
+      <line x1="76" y1="78" x2="76" y2="122" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" opacity="0.65"/>
+    </svg>
+
+    <!-- Bottom-Right Diagonal Green Ribbons -->
+    <svg class="main-slider-two__ribbons" viewBox="0 0 240 300" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M40 300L165 0H202L78 300H40Z" fill="#63AB45"/>
+      <path d="M105 300L215 40H240L136 300H105Z" fill="#4C8C32"/>
+      <path d="M8 300L116 42H134L26 300H8Z" fill="#82CA61" opacity="0.78"/>
+    </svg>
+
+    <!-- Hero Foreground Content -->
+    <div class="container">
+      <div class="main-slider-two__content-wrap">
+        <div class="main-slider-two__content" id="hero-content-box">
+          <span class="main-slider-two__tagline" id="hero-tagline">Explore o Rio Grande do Norte</span>
+          <h1 class="main-slider-two__title">
+            <span class="main-slider-two__title-text" id="hero-title-text">Descubra as Praias<br>Mais Lindas de Natal</span>
+            <span class="main-slider-two__title-overlay" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span>
+            </span>
+          </h1>
+          <p class="main-slider-two__desc" id="hero-desc">
+            Passeios privativos e transfer aeroporto 24h com o guia credenciado Maycsom. Conforto, pontualidade e os melhores cenários do litoral potiguar.
+          </p>
+          <div class="main-slider-two__cta-row">
+            <a href="#roteiros" class="gotur-btn" id="hero-cta-btn">
+              <span id="hero-cta-label">Explorar Roteiros</span>
+              <span class="gotur-btn__icon"><i class="fas fa-angles-right"></i></span>
+            </a>
+            <a href="https://www.google.com/maps/place/ROTA+DAS+PRAIAS+AG%C3%8ANCIA+DE+PASSEIOS/@-5.63688,-35.2301275,17z/data=!4m8!3m7!1s0x7b3a79845d0f4bf:0xacf701cf8f5a0976!8m2!3d-5.63688!4d-35.2301275!9m1!1b1!16s%2Fg%2F11sck0ktpx" target="_blank" rel="noopener" class="hero-trust-chip">
+              <i class="fas fa-star"></i>
+              Avaliações 5★
+            </a>
+            <button type="button" class="hero-trust-chip hero-track-chip js-open-track">
+              <i class="fas fa-route"></i>
+              Acompanhar Pedido
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Signature Right-Edge White Semicircular Vertical Slide Controls -->
+    <div class="hero-vertical-nav" aria-label="Navegação de slides">
+      <span class="hero-vertical-nav__line"></span>
+      <button class="hero-vertical-nav__btn" id="hero-prev-btn" type="button" aria-label="Slide anterior">
+        <i class="fas fa-arrow-up"></i>
+      </button>
+      <button class="hero-vertical-nav__btn" id="hero-next-btn" type="button" aria-label="Próximo slide">
+        <i class="fas fa-arrow-down"></i>
+      </button>
+      <span class="hero-vertical-nav__line"></span>
+    </div>
+
+    <div class="hero-slide-dots" id="hero-dots"></div>
+  </section>
+
+  <!-- Centered Floating White Pill Search Bar (.banner-form) -->
+  <div class="banner-form-section">
+    <div class="container">
+      <form class="banner-form" id="banner-search-form" data-reveal="fadeInUp">
+        <div class="banner-form__field">
+          <span class="banner-form__icon"><i class="fas fa-location-dot"></i></span>
+          <div class="banner-form__control">
+            <label for="search-destination">Destino / Roteiro</label>
+            <select id="search-destination">
+              <option value="">Todos os 13 Roteiros</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="banner-form__field">
+          <span class="banner-form__icon"><i class="fas fa-compass"></i></span>
+          <div class="banner-form__control">
+            <label for="search-experience">Tipo de Passeio</label>
+            <select id="search-experience">
+              <option value="all">Qualquer Experiência</option>
+              <option value="privativo">Praias &amp; Lagoas Privativo</option>
+              <option value="aventura">Buggy &amp; Quadriciclo</option>
+              <option value="mar">Catamarã &amp; Lancha (Corais)</option>
+              <option value="transfer">Transfer Aeroporto 24h</option>
+              <option value="cultural">City Tour &amp; João Pessoa</option>
+              <option value="noturno">Passeios by Night</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="banner-form__field">
+          <span class="banner-form__icon"><i class="far fa-calendar-check"></i></span>
+          <div class="banner-form__control">
+            <label for="search-date">Data Prevista</label>
+            <input type="date" id="search-date">
+          </div>
+        </div>
+
+        <div class="banner-form__field">
+          <span class="banner-form__icon"><i class="fas fa-users"></i></span>
+          <div class="banner-form__control">
+            <label>Passageiros</label>
+            <div class="traveler-stepper">
+              <button type="button" id="traveler-minus" aria-label="Diminuir passageiros">−</button>
+              <span id="traveler-count">2</span>
+              <button type="button" id="traveler-plus" aria-label="Aumentar passageiros">+</button>
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="gotur-btn banner-form__submit">
+          <i class="fas fa-magnifying-glass"></i> Buscar
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       4. POPULAR DESTINATIONS (.popular-destination)
+       ====================================================================== -->
+  <section class="popular-destination" id="destinos">
+    <div class="ambient-glow ambient-glow--green" aria-hidden="true"></div>
+    <div class="container">
+      <div class="sec-title sec-title--center">
+        <span class="sec-title__tagline" data-reveal="fadeInUp">Destinos Populares</span>
+        <h2 class="sec-title__title split-title">Destinos <span>Populares</span> no RN</h2>
+      </div>
+
+      <div class="destinations-grid" id="popular-destinations-grid"></div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       5. ABOUT ROTA DAS PRAIAS (.about-five)
+       ====================================================================== -->
+  <section class="about-five" id="sobre">
+    <div class="ambient-glow ambient-glow--orange" aria-hidden="true"></div>
+
+    <!-- Subtle Coastal Lighthouse / Palm Silhouette Line Art -->
+    <svg class="about-five__landmark" viewBox="0 0 340 240" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M20 220H320" stroke="#1D231F" stroke-width="3"/>
+      <path d="M90 220L106 85H134L150 220" stroke="#1D231F" stroke-width="3"/>
+      <rect x="102" y="65" width="36" height="20" stroke="#1D231F" stroke-width="3"/>
+      <path d="M100 65L120 42L140 65" stroke="#1D231F" stroke-width="3"/>
+      <path d="M210 220C215 170 232 130 250 112" stroke="#1D231F" stroke-width="3"/>
+      <path d="M250 112C225 98 198 106 184 126" stroke="#1D231F" stroke-width="2.5"/>
+      <path d="M250 112C272 95 298 104 312 126" stroke="#1D231F" stroke-width="2.5"/>
+      <path d="M250 112C258 86 284 78 302 88" stroke="#1D231F" stroke-width="2.5"/>
+    </svg>
+
+    <div class="container">
+      <div class="about-five__grid">
+        <!-- Left Curved Photo Collage + Pulsing Play Button -->
+        <div class="about-five__collage" data-reveal="fadeInLeft">
+          <div class="about-five__img-main">
+            <img src="assets/img/about-lagoa.jpg" alt="Lagoa cristalina no Litoral Sul de Natal" loading="lazy">
+          </div>
+          <div class="about-five__img-secondary">
+            <img src="assets/img/tour-quadriciclo.jpg" alt="Turistas felizes no passeio de quadriciclo em Natal" loading="lazy">
+          </div>
+          <button class="video-popup-btn" id="about-video-btn" type="button" aria-label="Ver apresentação da Rota das Praias">
+            <i class="fas fa-play"></i>
+          </button>
+          <div class="about-five__exp-badge">
+            <span class="about-five__exp-num">+10</span>
+            <span class="about-five__exp-label">Anos de<br>Receptivo RN</span>
+          </div>
+        </div>
+
+        <!-- Right Copy + Multilingual Switcher (5 Client Languages!) -->
+        <div class="about-five__content" data-reveal="fadeInRight">
+          <div class="about-lang-pills" aria-label="Idioma da apresentação">
+            <button type="button" class="about-lang-pill is-active" data-lang="pt">PT</button>
+            <button type="button" class="about-lang-pill" data-lang="en">EN</button>
+            <button type="button" class="about-lang-pill" data-lang="es">ES</button>
+            <button type="button" class="about-lang-pill" data-lang="fr">FR</button>
+            <button type="button" class="about-lang-pill" data-lang="de">DE</button>
+          </div>
+
+          <div class="sec-title" style="margin-bottom: 22px;">
+            <span class="sec-title__tagline" id="about-tagline">Sobre a Rota das Praias</span>
+            <h2 class="sec-title__title" id="about-title">Viva uma Nova <span>Aventura</span> no Litoral Potiguar</h2>
+          </div>
+
+          <p class="about-five__text" id="about-text">
+            A Rota das Praias é a sua agência de turismo ideal para explorar as maravilhas do litoral potiguar. Sob a condução do guia credenciado Maycsom, você viverá experiências incríveis e personalizadas, viajando com total conforto e segurança a bordo de veículo particular preparado para a sua viagem.
+          </p>
+
+          <div class="about-five__features">
+            <div class="about-feature-item">
+              <span class="about-feature-item__icon"><i class="fas fa-user-shield"></i></span>
+              <div>
+                <h4 id="about-feat1-title">Guia Credenciado Maycsom</h4>
+                <p id="about-feat1-text">Atendimento exclusivo, pontualidade, mais de 10 anos de experiência e dicas locais em cada parada.</p>
+              </div>
+            </div>
+            <div class="about-feature-item">
+              <span class="about-feature-item__icon"><i class="fas fa-car"></i></span>
+              <div>
+                <h4 id="about-feat2-title">Veículos Privativos &amp; 24h</h4>
+                <p id="about-feat2-text">Onix Sedan (4 lugares) e Spin (6 lugares) climatizados, higienizados e autorizados para passeios e transfer.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-five__cta-row">
+            <a href="https://wa.me/5584994254426?text=Ol%C3%A1%20Maycsom!%20Gostaria%20de%20planejar%20meus%20passeios%20em%20Natal%20com%20a%20Rota%20das%20Praias." target="_blank" rel="noopener" class="gotur-btn">
+              <span id="about-cta-text">Reservar com Maycsom</span>
+              <span class="gotur-btn__icon"><i class="fas fa-angles-right"></i></span>
+            </a>
+            <a href="https://www.google.com/maps/place/ROTA+DAS+PRAIAS+AG%C3%8ANCIA+DE+PASSEIOS/@-5.63688,-35.2301275,17z/data=!4m8!3m7!1s0x7b3a79845d0f4bf:0xacf701cf8f5a0976!8m2!3d-5.63688!4d-35.2301275!9m1!1b1!16s%2Fg%2F11sck0ktpx" target="_blank" rel="noopener" class="google-verify-link">
+              <i class="fab fa-google"></i> Ver Avaliações no Google
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       6. FEATURE PACKAGES / NOSSOS 13 ROTEIROS (.feature-package)
+       ====================================================================== -->
+  <section class="feature-package" id="roteiros">
+    <div class="container">
+      <div class="section-header-row">
+        <div class="sec-title">
+          <span class="sec-title__tagline" data-reveal="fadeInUp">Nossos Roteiros</span>
+          <h2 class="sec-title__title split-title">Passeios e <span>Pacotes</span> Exclusivos</h2>
+        </div>
+
+        <div class="carousel-nav-controls">
+          <button class="carousel-circle-btn" id="pkg-prev" type="button" aria-label="Roteiros anteriores">
+            <i class="fas fa-arrow-left"></i>
+          </button>
+          <button class="carousel-circle-btn" id="pkg-next" type="button" aria-label="Próximos roteiros">
+            <i class="fas fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="package-filter-bar" data-reveal="fadeInUp">
+        <div class="package-filters">
+          <button type="button" class="filter-pill is-active" data-filter="all">Todos (13)</button>
+          <button type="button" class="filter-pill" data-filter="praias">Praias &amp; Litoral</button>
+          <button type="button" class="filter-pill" data-filter="aventura">Buggy, Mar &amp; Aventura</button>
+          <button type="button" class="filter-pill" data-filter="transfers">Transfer, City Tour &amp; Night</button>
+        </div>
+
+        <button type="button" class="view-mode-btn" id="toggle-grid-view">
+          <i class="fas fa-grip"></i> Ver Todos os 13 em Grade
+        </button>
+      </div>
+
+      <div class="packages-viewport">
+        <div class="packages-track" id="packages-track"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       7. PROMO & TRANSFER 24H COUNTDOWN BANNER (.cta-two)
+       ====================================================================== -->
+  <section class="cta-two" id="transfer">
+    <div class="container">
+      <div class="cta-two__grid">
+        <!-- Left Pulsing Orange Semicircle Visual -->
+        <div class="cta-two__visual" data-reveal="fadeInLeft">
+          <div class="cta-two__circle">
+            <div class="cta-two__photo-frame">
+              <img src="assets/img/tour-transfer.jpg" alt="Veículo executivo privativo para Transfer Aeroporto de Natal" loading="lazy">
+            </div>
+            <div class="cta-two__starburst">
+              <small>Bora Viajar!</small>
+              <span>TRANSFER<br>24 HORAS</span>
+            </div>
+            <div class="cta-two__fleet-pill">
+              <i class="fas fa-car-side"></i> Onix 4 lug. &amp; Spin 6 lug.
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Frosted Glass Card + 4 Green Countdown Tiles -->
+        <div class="cta-two__card" data-reveal="fadeInRight">
+          <div class="sec-title">
+            <span class="sec-title__tagline">Transfer &amp; Reserva Antecipada</span>
+            <h2 class="sec-title__title">Chegue com Conforto do <span>Aeroporto</span> ao Seu Hotel</h2>
+          </div>
+
+          <p class="cta-two__desc">
+            Realizamos seu transfer privativo de chegada e saída no Aeroporto de Natal <strong>qualquer hora do dia, da noite ou da madrugada</strong> — para Ponta Negra, Via Costeira, Praia da Pipa e São Miguel do Gostoso. Reserve com antecedência para garantir sua data e a melhor tábua de maré!
+          </p>
+
+          <div class="time-wepper" aria-label="Janela de reserva antecipada">
+            <div class="time-tile">
+              <span class="time-tile__num" id="cd-days">14</span>
+              <span class="time-tile__label">Dias</span>
+            </div>
+            <div class="time-tile">
+              <span class="time-tile__num" id="cd-hours">07</span>
+              <span class="time-tile__label">Hrs</span>
+            </div>
+            <div class="time-tile">
+              <span class="time-tile__num" id="cd-mins">45</span>
+              <span class="time-tile__label">Mins</span>
+            </div>
+            <div class="time-tile">
+              <span class="time-tile__num" id="cd-secs">30</span>
+              <span class="time-tile__label">Segs</span>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:14px;flex-wrap:wrap;">
+            <a href="https://wa.me/5584994254426?text=Ol%C3%A1%20Maycsom!%20Gostaria%20de%20agendar%20meu%20Transfer%20Aeroporto%20de%20Natal%20com%20a%20Rota%20das%20Praias." target="_blank" rel="noopener" class="gotur-btn">
+              Agendar Transfer Agora
+              <span class="gotur-btn__icon"><i class="fas fa-angles-right"></i></span>
+            </a>
+            <button type="button" class="gotur-btn gotur-btn--outline" data-footer-tour="transfer-aeroporto">
+              Ver Detalhes do Transfer
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       8. TRUST & QUALITY STRIP (.client-carousel--two)
+       ====================================================================== -->
+  <section class="client-carousel">
+    <div class="container">
+      <div class="client-carousel__header" data-reveal="fadeInUp">
+        <span class="client-carousel__line"></span>
+        <h3 class="client-carousel__title">Segurança e <span>Qualidade Garantida</span> em Cada Viagem</h3>
+        <span class="client-carousel__line"></span>
+      </div>
+
+      <div class="trust-strip-grid" data-reveal="fadeInUp" data-delay="120">
+        <div class="trust-badge-item">
+          <i class="fas fa-id-card-clip"></i>
+          <strong>Guia Credenciado</strong>
+        </div>
+        <div class="trust-badge-item">
+          <i class="fas fa-shield-halved"></i>
+          <strong>Carros Autorizados</strong>
+        </div>
+        <div class="trust-badge-item">
+          <i class="fas fa-car-side"></i>
+          <strong>Veículos Higienizados</strong>
+        </div>
+        <div class="trust-badge-item">
+          <i class="fas fa-clock"></i>
+          <strong>Transfer 24 Horas</strong>
+        </div>
+        <div class="trust-badge-item">
+          <i class="fas fa-route"></i>
+          <strong>13 Roteiros Reais</strong>
+        </div>
+        <div class="trust-badge-item">
+          <i class="fab fa-google"></i>
+          <strong>5★ no Google Maps</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       9. TRENDING DESTINATIONS INTERACTIVE SHOWCASE (.destination-three)
+       ====================================================================== -->
+  <section class="destination-three" id="em-alta">
+    <div class="ambient-glow ambient-glow--orange-right" aria-hidden="true"></div>
+
+    <!-- Faint Dashed Heart Flight Path (Signature Gotur Motif) -->
+    <svg class="destination-three__decor" viewBox="0 0 220 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M18 150C60 120 85 50 110 72C135 94 172 30 140 16C116 6 98 34 110 62C122 90 175 110 206 60" stroke="#63AB45" stroke-width="2.5" stroke-dasharray="6 6"/>
+      <circle cx="206" cy="60" r="6" fill="#F7921E"/>
+    </svg>
+
+    <div class="container">
+      <div class="sec-title sec-title--center">
+        <span class="sec-title__tagline" data-reveal="fadeInUp">Roteiros Imperdíveis</span>
+        <h2 class="sec-title__title split-title">Destinos em <span>Alta no RN</span></h2>
+      </div>
+
+      <div class="destination-three__grid">
+        <!-- Left Vertical Tabs + Booking Mini Banner -->
+        <div class="trending-tabs-col" data-reveal="fadeInLeft">
+          <div id="trending-tabs-list" style="display:flex;flex-direction:column;gap:14px;"></div>
+
+          <div class="trending-booking-banner">
+            <div>
+              <h4>Pronto para explorar Natal?</h4>
+              <p>Roteiros privativos sob medida saindo do seu hotel.</p>
+            </div>
+            <a href="https://wa.me/5584994254426?text=Ol%C3%A1%20Maycsom!%20Quero%20reservar%20um%20dos%20destinos%20em%20alta%20da%20Rota%20das%20Praias!" target="_blank" rel="noopener" class="gotur-btn gotur-btn--orange" style="padding:13px 22px;font-size:14px;">
+              Reservar <span class="gotur-btn__icon"><i class="fas fa-angles-right"></i></span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Showcase Image + Dynamic Stat Pills + 4 Interactive Thumbs -->
+        <div class="trending-showcase" data-reveal="fadeInRight">
+          <div class="trending-showcase__main">
+            <img id="trending-main-img" src="assets/img/hero-pipa.jpg" alt="Destino em destaque no Rio Grande do Norte">
+            <div class="trending-showcase__badges">
+              <span class="trending-stat-pill" id="trending-badge-1"><i class="fas fa-route"></i> 7 Paradas+</span>
+              <span class="trending-stat-pill trending-stat-pill--orange" id="trending-badge-2"><i class="fas fa-umbrella-beach"></i> Litoral Sul</span>
+            </div>
+            <button type="button" class="trending-showcase__open" id="trending-open-btn" title="Ver roteiro completo" aria-label="Ver roteiro completo">
+              <i class="fas fa-angles-right"></i>
+            </button>
+          </div>
+
+          <div class="trending-thumbs" id="trending-thumbs"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       10. CLIENT TESTIMONIALS & GOOGLE REVIEWS (.about-testimonials--two)
+       ====================================================================== -->
+  <section class="about-testimonials" id="avaliacoes">
+    <div class="ambient-glow ambient-glow--green" aria-hidden="true"></div>
+
+    <div class="container">
+      <div class="testimonials-grid">
+        <!-- Left Organic Green & Cream Blobs + Sparkles + Photo -->
+        <div class="testimonials-visual" data-reveal="fadeInLeft">
+          <div class="blob-cream"></div>
+          <div class="blob-green"></div>
+          <span class="sparkle-star sparkle-star--1" aria-hidden="true">✦</span>
+          <span class="sparkle-star sparkle-star--2" aria-hidden="true">✦</span>
+
+          <div class="testimonials-photo-stack">
+            <img src="assets/img/tour-maracajau.jpg" alt="Viajantes aproveitando as águas cristalinas do RN" loading="lazy">
+          </div>
+
+          <a href="https://www.google.com/maps/place/ROTA+DAS+PRAIAS+AG%C3%8ANCIA+DE+PASSEIOS/@-5.63688,-35.2301275,17z/data=!4m8!3m7!1s0x7b3a79845d0f4bf:0xacf701cf8f5a0976!8m2!3d-5.63688!4d-35.2301275!9m1!1b1!16s%2Fg%2F11sck0ktpx" target="_blank" rel="noopener" class="google-rating-float">
+            <span class="google-rating-float__score">5.0</span>
+            <div>
+              <div class="google-rating-float__stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+              </div>
+              <div class="google-rating-float__label">Avaliações no Google Maps</div>
+            </div>
+          </a>
+        </div>
+
+        <!-- Right Testimonial Carousel -->
+        <div class="testimonial-slider-wrap" data-reveal="fadeInRight">
+          <div class="sec-title" style="margin-bottom: 28px;">
+            <span class="sec-title__tagline">Avaliações</span>
+            <h2 class="sec-title__title split-title">O que dizem <span>Nossos Viajantes</span></h2>
+          </div>
+
+          <div id="testimonials-slides"></div>
+
+          <div class="testimonial-controls">
+            <div style="display:flex;align-items:center;gap:16px;">
+              <div class="carousel-nav-controls">
+                <button type="button" class="carousel-circle-btn" id="test-prev" aria-label="Depoimento anterior" style="width:44px;height:44px;">
+                  <i class="fas fa-arrow-left"></i>
+                </button>
+                <button type="button" class="carousel-circle-btn" id="test-next" aria-label="Próximo depoimento" style="width:44px;height:44px;">
+                  <i class="fas fa-arrow-right"></i>
+                </button>
+              </div>
+              <div class="testimonial-dots" id="testimonials-dots"></div>
+            </div>
+
+            <a href="https://www.google.com/maps/place/ROTA+DAS+PRAIAS+AG%C3%8ANCIA+DE+PASSEIOS/@-5.63688,-35.2301275,17z/data=!4m8!3m7!1s0x7b3a79845d0f4bf:0xacf701cf8f5a0976!8m2!3d-5.63688!4d-35.2301275!9m1!1b1!16s%2Fg%2F11sck0ktpx" target="_blank" rel="noopener" class="gotur-btn gotur-btn--outline" style="padding:12px 22px;font-size:14px;">
+              <i class="fab fa-google"></i> Ler Avaliações Reais
+              <span class="gotur-btn__icon"><i class="fas fa-angles-right"></i></span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       11. DIRECT WHATSAPP ROUTE BUILDER PROMO BANNER (.cta-three)
+       ====================================================================== -->
+  <section class="cta-three">
+    <div class="container">
+      <div class="cta-three__box" data-reveal="zoomIn">
+        <!-- Geometric Faceted Subtle Texture -->
+        <svg class="cta-three__pattern" viewBox="0 0 1200 480" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <polygon points="0,0 320,0 160,240" fill="#FFFFFF" opacity="0.25"/>
+          <polygon points="320,0 640,0 480,260" fill="#000000" opacity="0.16"/>
+          <polygon points="640,0 1200,0 920,300" fill="#FFFFFF" opacity="0.2"/>
+          <path d="M540 90C600 40 690 80 650 150C610 220 710 280 790 210" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="8 8"/>
+        </svg>
+
+        <div class="cta-three__content">
+          <span class="cta-three__pill">Atendimento Exclusivo no WhatsApp</span>
+          <h2 class="cta-three__title">Monte Seu Roteiro Privativo em Natal Direto com o Guia</h2>
+          <p class="cta-three__desc">
+            Diga quais praias deseja visitar, quantos dias ficará em Natal ou o horário do seu voo. O guia Maycsom monta a melhor ordem de passeios conforme a tábua de marés!
+          </p>
+
+          <form class="cta-three__form" id="cta-whatsapp-form">
+            <input type="text" id="cta-whatsapp-input" placeholder="Ex: Pipa + Maracajaú em Julho para 4 pessoas..." aria-label="Digite seu roteiro desejado">
+            <button type="submit" aria-label="Enviar para o WhatsApp">
+              <i class="fas fa-arrow-right"></i>
+            </button>
+          </form>
+        </div>
+
+        <!-- Right Orange Circle + Tilted Vila da Grécia Photo + Smartphone Mockup -->
+        <div class="cta-three__visual">
+          <div class="cta-three__orange-circle"></div>
+          <div class="cta-three__tilted-card">
+            <img src="assets/img/pipa-vila.jpg" alt="Vila da Grécia em Praia da Pipa" loading="lazy">
+          </div>
+          <div class="cta-three__phone-mock">
+            <div class="phone-mock__screen">
+              <div class="phone-mock__header">
+                <i class="fab fa-whatsapp"></i> Rota das Praias · Online
+              </div>
+              <div class="phone-mock__body">
+                <div class="phone-mock__img">
+                  <img src="assets/img/hero-natal.jpg" alt="Ponta Negra Natal" loading="lazy">
+                </div>
+                <div class="phone-mock__title">Roteiro Natal 100% Privativo</div>
+                <div class="phone-mock__meta">Transfer 24h · Onix / Spin · Guia Maycsom</div>
+                <a href="https://wa.me/5584994254426" target="_blank" rel="noopener" class="phone-mock__cta">
+                  Chamar no WhatsApp
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       12. BLOG & DICAS DO GUIA (.blog-two)
+       ====================================================================== -->
+  <section class="blog-two" id="dicas">
+    <div class="container">
+      <div class="section-header-row">
+        <div class="sec-title">
+          <span class="sec-title__tagline" data-reveal="fadeInUp">Dicas &amp; Guia Local</span>
+          <h2 class="sec-title__title split-title">Explore Dicas e <span>Roteiros</span></h2>
+        </div>
+
+        <a href="https://www.instagram.com/_rotadaspraias?utm_source=qr&amp;xtok=MTNtZ3VqZzl6YnFtbg==" target="_blank" rel="noopener" class="gotur-btn">
+          Seguir @_rotadaspraias
+          <span class="gotur-btn__icon"><i class="fas fa-angles-right"></i></span>
+        </a>
+      </div>
+
+      <div class="blog-two__grid">
+        <div id="blog-featured-slot"></div>
+        <div class="blog-two__stack" id="blog-stack-slot"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       13. DARK FOOTER (.main-footer)
+       ====================================================================== -->
+  <footer class="main-footer" id="contato">
+    <!-- Dotted Map & Coastal Silhouette Ambient Decorations -->
+    <svg class="footer-decor__map" viewBox="0 0 420 260" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <circle cx="80" cy="70" r="6" fill="#FFFFFF"/><circle cx="105" cy="60" r="5" fill="#FFFFFF"/><circle cx="130" cy="75" r="7" fill="#FFFFFF"/>
+      <circle cx="155" cy="95" r="6" fill="#FFFFFF"/><circle cx="120" cy="115" r="8" fill="#FFFFFF"/><circle cx="95" cy="145" r="7" fill="#FFFFFF"/>
+      <circle cx="135" cy="155" r="9" fill="#63AB45"/><circle cx="165" cy="145" r="6" fill="#FFFFFF"/><circle cx="195" cy="120" r="7" fill="#FFFFFF"/>
+      <circle cx="240" cy="90" r="6" fill="#FFFFFF"/><circle cx="280" cy="110" r="8" fill="#FFFFFF"/><circle cx="320" cy="85" r="6" fill="#FFFFFF"/>
+      <circle cx="145" cy="195" r="6" fill="#FFFFFF"/><circle cx="125" cy="220" r="5" fill="#FFFFFF"/><circle cx="270" cy="160" r="7" fill="#FFFFFF"/>
+    </svg>
+
+    <svg class="footer-decor__coast" viewBox="0 0 360 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M10 165H350" stroke="#FFFFFF" stroke-width="3"/>
+      <path d="M40 165L75 95L125 110L170 60L235 125L295 85L340 165" stroke="#FFFFFF" stroke-width="2.5"/>
+    </svg>
+
+    <div class="container">
+      <!-- Footer Top Bar: Brand + 3 White Circular Contact Blocks -->
+      <div class="footer-top">
+        <a href="#home" class="brand-mark brand-mark--light" data-brand-logo="light">
+          <img src="assets/img/logo-rota-das-praias.png" alt="Rota das Praias" class="brand-custom-logo" style="height:66px;">
+          <span class="brand-mark__text">
+            <span class="brand-mark__name">Rota das <em>Praias</em></span>
+            <span class="brand-mark__sub">Natal · Rio Grande do Norte</span>
+          </span>
+        </a>
+
+        <div class="footer-contact-blocks">
+          <a href="https://wa.me/5584994254426" target="_blank" rel="noopener" class="footer-contact-item">
+            <span class="footer-contact-item__icon"><i class="fab fa-whatsapp"></i></span>
+            <div>
+              <span>WhatsApp &amp; Reservas</span>
+              <strong>(84) 99425-4426</strong>
+            </div>
+          </a>
+
+          <a href="https://www.instagram.com/_rotadaspraias?utm_source=qr&amp;xtok=MTNtZ3VqZzl6YnFtbg==" target="_blank" rel="noopener" class="footer-contact-item">
+            <span class="footer-contact-item__icon"><i class="fab fa-instagram"></i></span>
+            <div>
+              <span>Siga no Instagram</span>
+              <strong>@_rotadaspraias</strong>
+            </div>
+          </a>
+
+          <div class="footer-contact-item">
+            <span class="footer-contact-item__icon"><i class="far fa-clock"></i></span>
+            <div>
+              <span>Atendimento &amp; Transfers</span>
+              <strong>Todos os dias · 24 horas</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer 4-Column Grid -->
+      <div class="footer-main">
+        <div>
+          <h4 class="footer-col__title">Sobre a Rota das Praias</h4>
+          <p class="footer-about-text">
+            Agência de passeios privativos e transfer aeroporto em Natal/RN conduzida pelo guia credenciado Maycsom. Veículos Onix Sedan (4 lugares) e Spin (6 lugares) climatizados e higienizados para sua tranquilidade do início ao fim.
+          </p>
+          <div class="footer-socials">
+            <a href="https://wa.me/5584994254426" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            <a href="https://www.instagram.com/_rotadaspraias?utm_source=qr&amp;xtok=MTNtZ3VqZzl6YnFtbg==" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.google.com/maps/place/ROTA+DAS+PRAIAS+AG%C3%8ANCIA+DE+PASSEIOS/@-5.63688,-35.2301275,17z/data=!4m8!3m7!1s0x7b3a79845d0f4bf:0xacf701cf8f5a0976!8m2!3d-5.63688!4d-35.2301275!9m1!1b1!16s%2Fg%2F11sck0ktpx" target="_blank" rel="noopener" aria-label="Google Maps"><i class="fab fa-google"></i></a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-col__title">Principais Destinos</h4>
+          <ul class="footer-links">
+            <li><button type="button" data-footer-tour="praia-da-pipa"><i class="fas fa-angle-right"></i> Praia da Pipa</button></li>
+            <li><button type="button" data-footer-tour="litoral-norte"><i class="fas fa-angle-right"></i> Litoral Norte &amp; Genipabu</button></li>
+            <li><button type="button" data-footer-tour="litoral-sul"><i class="fas fa-angle-right"></i> Litoral Sul das Águas</button></li>
+            <li><button type="button" data-footer-tour="maracajau"><i class="fas fa-angle-right"></i> Maracajaú (Catamarã)</button></li>
+            <li><button type="button" data-footer-tour="sao-miguel-do-gostoso"><i class="fas fa-angle-right"></i> São Miguel do Gostoso</button></li>
+            <li><button type="button" data-footer-tour="galinhos"><i class="fas fa-angle-right"></i> Península de Galinhos</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-col__title">Mais Roteiros &amp; Links</h4>
+          <ul class="footer-links">
+            <li><button type="button" data-footer-tour="transfer-aeroporto"><i class="fas fa-angle-right"></i> Transfer Aeroporto 24h</button></li>
+            <li><button type="button" data-footer-tour="city-tour"><i class="fas fa-angle-right"></i> City Tour Natal</button></li>
+            <li><button type="button" data-footer-tour="rio-do-fogo"><i class="fas fa-angle-right"></i> Rio do Fogo (Lancha)</button></li>
+            <li><button type="button" data-footer-tour="pureza-shui-tao"><i class="fas fa-angle-right"></i> Pureza, Shui &amp; Tao</button></li>
+            <li><button type="button" data-footer-tour="quadriciclo"><i class="fas fa-angle-right"></i> Passeio de Quadriciclo</button></li>
+            <li><button type="button" data-footer-tour="joao-pessoa"><i class="fas fa-angle-right"></i> João Pessoa (PB)</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-col__title">Orçamento Rápido</h4>
+          <p class="footer-about-text" style="margin-bottom:16px;">
+            Informe o passeio ou a data da sua viagem e fale direto com Maycsom no WhatsApp:
+          </p>
+          <form class="footer-newsletter-form" id="footer-quote-form">
+            <input type="text" id="footer-quote-input" placeholder="Seu destino ou data..." aria-label="Seu destino ou data">
+            <button type="submit" aria-label="Solicitar orçamento"><i class="fas fa-paper-plane"></i></button>
+          </form>
+          <label class="footer-privacy-check">
+            <input type="checkbox" checked required>
+            <span>Concordo em receber atendimento via WhatsApp</span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Green Copyright Strip -->
+    <div class="footer-bottom">
+      <div class="container">
+        <div class="footer-bottom__inner">
+          <p>&copy; 2026 Rota das Praias — Agência de Passeios &amp; Transfer · Natal/RN. Todos os direitos reservados.</p>
+          <div class="footer-payments">
+            <span class="payment-pill"><i class="fas fa-lock"></i> Site Seguro</span>
+            <span class="payment-pill"><i class="fas fa-bolt"></i> Pix</span>
+            <span class="payment-pill"><i class="fab fa-cc-visa"></i> Visa</span>
+            <span class="payment-pill"><i class="fab fa-cc-mastercard"></i> Mastercard</span>
+            <a href="lojista.html" class="payment-pill payment-pill--admin" title="Acessar Painel do Lojista">
+              <i class="fas fa-user-gear"></i> Painel do Lojista
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       MODALS: TOUR DETAIL / ARTICLE, SEARCH POPUP, VIDEO SHOWCASE & MOBILE NAV
+       ====================================================================== -->
+  <div class="overlay-modal" id="tour-detail-modal" role="dialog" aria-modal="true" aria-label="Detalhes do Roteiro">
+    <div class="overlay-modal__backdrop"></div>
+    <div class="overlay-modal__dialog">
+      <button class="modal-close-btn" type="button" data-close-modal aria-label="Fechar janela">
+        <i class="fas fa-xmark"></i>
+      </button>
+      <div id="tour-modal-content"></div>
+    </div>
+  </div>
+
+  <div class="overlay-modal" id="search-popup-modal" role="dialog" aria-modal="true" aria-label="Buscar Roteiros">
+    <div class="overlay-modal__backdrop"></div>
+    <div class="overlay-modal__dialog search-popup__dialog">
+      <div class="search-popup__box">
+        <input type="search" id="global-search-input" placeholder="Busque por Pipa, Buggy, Maracajaú, Cajueiro, Aeroporto...">
+        <button class="search-popup__btn" type="button" aria-label="Buscar"><i class="fas fa-magnifying-glass"></i></button>
+      </div>
+      <div class="search-popup__results" id="global-search-results"></div>
+    </div>
+  </div>
+
+  <div class="overlay-modal" id="video-showcase-modal" role="dialog" aria-modal="true" aria-label="Apresentação Rota das Praias">
+    <div class="overlay-modal__backdrop"></div>
+    <div class="overlay-modal__dialog" style="max-width:720px;padding:28px;">
+      <button class="modal-close-btn" type="button" data-close-modal aria-label="Fechar vídeo">
+        <i class="fas fa-xmark"></i>
+      </button>
+      <span class="sec-title__tagline" style="margin-bottom:10px;">Experiência Rota das Praias</span>
+      <h3 style="font-size:24px;font-weight:800;color:var(--gotur-black);margin-bottom:16px;">Conheça o Litoral Potiguar com Guia Credenciado</h3>
+      <div style="position:relative;border-radius:20px;overflow:hidden;margin-bottom:18px;background:#1D231F;">
+        <video controls autoplay muted loop playsinline style="width:100%;max-height:380px;object-fit:cover;display:block;" poster="assets/img/hero-natal.jpg">
+          <source src="https://sistemadevendas.my.canva.site/rotadaspraias/_assets/video/b755c06d0096d832c13c4f5a6419a4f5.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+        <span style="font-size:14px;color:var(--gotur-text);font-weight:600;">Saídas diárias do seu hotel · Transfer 24h · Natal/RN</span>
+        <a href="https://wa.me/5584994254426" target="_blank" rel="noopener" class="gotur-btn" style="padding:12px 24px;font-size:14px;">
+          <i class="fab fa-whatsapp"></i> Falar com Maycsom
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Customer Portal Modal (Cadastro, Login & Acompanhamento de Pedidos) -->
+  <div class="overlay-modal" id="customer-portal-modal" role="dialog" aria-modal="true" aria-label="Área do Cliente e Acompanhamento de Pedidos">
+    <div class="overlay-modal__backdrop"></div>
+    <div class="overlay-modal__dialog customer-portal__dialog">
+      <button class="modal-close-btn" type="button" data-close-modal aria-label="Fechar janela">
+        <i class="fas fa-xmark"></i>
+      </button>
+      <div id="customer-portal-content"></div>
+    </div>
+  </div>
+
+  <!-- Mobile Nav Off-Canvas Drawer -->
+  <div class="mobile-nav__wrapper" id="mobile-nav-drawer">
+    <div class="mobile-nav__overlay"></div>
+    <div class="mobile-nav__content">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <span class="brand-mark brand-mark--light" data-brand-logo="light">
+          <span class="brand-mark__text">
+            <span class="brand-mark__name">Rota das <em>Praias</em></span>
+            <span class="brand-mark__sub">Natal · RN</span>
+          </span>
+        </span>
+        <button class="modal-close-btn" type="button" style="position:static;" aria-label="Fechar menu">
+          <i class="fas fa-xmark"></i>
+        </button>
+      </div>
+
+      <ul class="mobile-nav__links">
+        <li><a href="#home">Início</a></li>
+        <li><a href="#destinos">Destinos Populares</a></li>
+        <li><a href="#sobre">Sobre Nós</a></li>
+        <li><a href="#roteiros">Nossos 13 Roteiros</a></li>
+        <li><a href="#transfer">Transfer Aeroporto 24h</a></li>
+        <li><a href="#em-alta">Destinos em Alta</a></li>
+        <li><a href="#avaliacoes">Avaliações</a></li>
+        <li><a href="#dicas">Dicas do Guia</a></li>
+        <li><a href="#contato">Contato</a></li>
+        <li><a href="#" class="js-open-account"><i class="far fa-user" style="margin-right:8px;color:var(--gotur-base);"></i>Minha Conta / Cadastrar</a></li>
+        <li><a href="#" class="js-open-track"><i class="fas fa-route" style="margin-right:8px;color:var(--gotur-primary);"></i>Acompanhar Meu Pedido</a></li>
+        <li><a href="lojista.html"><i class="fas fa-user-gear" style="margin-right:8px;color:var(--gotur-primary);"></i>Painel do Lojista</a></li>
+      </ul>
+
+      <div style="margin-top:auto;display:flex;flex-direction:column;gap:12px;">
+        <a href="https://wa.me/5584994254426" target="_blank" rel="noopener" class="gotur-btn" style="width:100%;">
+          <i class="fab fa-whatsapp"></i> (84) 99425-4426
+        </a>
+        <a href="https://www.instagram.com/_rotadaspraias?utm_source=qr&amp;xtok=MTNtZ3VqZzl6YnFtbg==" target="_blank" rel="noopener" class="gotur-btn gotur-btn--orange" style="width:100%;">
+          <i class="fab fa-instagram"></i> @_rotadaspraias
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-msg" id="toast-msg" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js?v=5"></script>
+  <script src="js/store.js?v=5"></script>
+  <script src="js/main.js?v=5"></script>
+</body>
+</html>

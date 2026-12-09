@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel do Lojista | Rota das Praias — Natal/RN</title>
+  <link rel="icon" type="image/png" href="assets/img/logo-rota-das-praias.png">
+  <meta name="theme-color" content="#63AB45">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Just+Another+Hand&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/lojista.css?v=5">
+</head>
+<body>
+
+  <!-- Topbar do Painel -->
+  <header class="admin-topbar">
+    <div class="container">
+      <div class="topbar-inner">
+        <a href="lojista.html" class="admin-brand-pill" aria-label="Painel do Lojista — Rota das Praias">
+          <span id="adminBrandSlot"></span>
+          <span class="admin-panel-tag">Lojista</span>
+        </a>
+
+        <div class="topbar-actions">
+          <span class="sync-badge"><span class="sync-dot"></span> Sincronizado com o Site</span>
+          <a href="index.html" target="_blank" rel="noopener" class="btn btn-white btn-sm">
+            <i class="fas fa-arrow-up-right-from-square"></i> Ver Site
+          </a>
+          <button type="button" class="btn btn-glass btn-sm hidden" id="adminPinBtn">
+            <i class="fas fa-key"></i> PIN
+          </button>
+          <button type="button" class="btn btn-danger-soft btn-sm hidden" id="adminLockBtn" style="background:rgba(255,255,255,0.92);">
+            <i class="fas fa-lock"></i> Bloquear
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Conteúdo Dinâmico (Tela de PIN ou Dashboard Completo) -->
+  <main id="adminMain" style="flex:1;"></main>
+
+  <!-- Footer -->
+  <footer class="admin-footer">
+    <div class="container">
+      <div class="admin-footer__inner">
+        <span><strong>Painel do Lojista</strong> — Rota das Praias · Gestão de Reservas, Roteiros, Financeiro e Identidade</span>
+        <a href="index.html" style="color:#F7921E;font-weight:700;">← Voltar para o Site do Cliente</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal Alterar PIN -->
+  <div class="modal-overlay hidden" id="pinModal" role="dialog" aria-modal="true" aria-labelledby="pinModalTitle">
+    <div class="modal-card" style="max-width:420px;">
+      <div class="modal-head">
+        <div>
+          <h3 id="pinModalTitle">Alterar PIN do Lojista</h3>
+          <p>Proteja o acesso às reservas, preços e dados da agência.</p>
+        </div>
+        <button type="button" class="close-circle-btn" data-close-modal aria-label="Fechar">&times;</button>
+      </div>
+      <div class="form-error hidden" id="pinFormError"></div>
+      <form id="changePinForm" class="form-grid" style="grid-template-columns:1fr;">
+        <div class="field-group">
+          <label for="currentPinInput">PIN atual *</label>
+          <input type="password" id="currentPinInput" placeholder="Padrão: 1234" required>
+        </div>
+        <div class="field-group">
+          <label for="newPinInput">Novo PIN (4 a 12 caracteres) *</label>
+          <input type="password" id="newPinInput" placeholder="Digite o novo PIN" minlength="4" maxlength="12" required>
+        </div>
+        <button type="submit" class="btn btn-green btn-full">Salvar Novo PIN</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Nova / Editar Reserva -->
+  <div class="modal-overlay hidden" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="bookingModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h3 id="bookingModalTitle">Nova Reserva / Agendamento</h3>
+          <p>Cadastre um passeio ou transfer na agenda da Rota das Praias.</p>
+        </div>
+        <button type="button" class="close-circle-btn" data-close-modal aria-label="Fechar">&times;</button>
+      </div>
+      <form id="bookingForm" class="form-grid">
+        <input type="hidden" id="bkId">
+        <div class="field-group">
+          <label for="bkCustomer">Nome do Cliente *</label>
+          <input type="text" id="bkCustomer" placeholder="Ex: João e Maria" required>
+        </div>
+        <div class="field-group">
+          <label for="bkPhone">WhatsApp do Cliente</label>
+          <input type="text" id="bkPhone" placeholder="Ex: 84999998888">
+        </div>
+        <div class="field-group">
+          <label for="bkTour">Roteiro / Serviço *</label>
+          <select id="bkTour" required></select>
+        </div>
+        <div class="field-group">
+          <label for="bkDate">Data do Passeio / Voo *</label>
+          <input type="date" id="bkDate" required>
+        </div>
+        <div class="field-group">
+          <label for="bkTravelers">Passageiros *</label>
+          <input type="number" id="bkTravelers" min="1" max="15" value="2" required>
+        </div>
+        <div class="field-group">
+          <label for="bkVehicle">Veículo</label>
+          <select id="bkVehicle">
+            <option value="Chevrolet Onix Sedan (4 lugares)">Chevrolet Onix Sedan (4 lugares)</option>
+            <option value="Chevrolet Spin (6 lugares)">Chevrolet Spin (6 lugares)</option>
+            <option value="Van / Privativo Parceiro">Van / Privativo Parceiro</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="bkHotel">Hotel / Pousada / Voo</label>
+          <input type="text" id="bkHotel" placeholder="Ex: Ponta Negra / Voo GOL 1652">
+        </div>
+        <div class="field-group">
+          <label for="bkAmount">Valor Combinado (R$)</label>
+          <input type="number" id="bkAmount" step="0.01" min="0" placeholder="0,00">
+        </div>
+        <div class="field-group">
+          <label for="bkPayment">Forma de Pagamento</label>
+          <select id="bkPayment">
+            <option value="Pix">Pix</option>
+            <option value="Dinheiro">Dinheiro</option>
+            <option value="Cartão de Crédito">Cartão de Crédito</option>
+            <option value="Cartão de Débito">Cartão de Débito</option>
+            <option value="Sinal + Restante no Dia">Sinal + Restante no Dia</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="bkStatus">Status</label>
+          <select id="bkStatus">
+            <option value="nova">Nova Solicitação</option>
+            <option value="confirmada">Confirmada</option>
+            <option value="em_andamento">Em Andamento</option>
+            <option value="concluida">Concluída</option>
+            <option value="cancelada">Cancelada</option>
+          </select>
+        </div>
+        <div class="field-group field-group--full">
+          <label for="bkNotes">Observações do Pedido (internas / preferências do cliente)</label>
+          <textarea id="bkNotes" rows="2" placeholder="Ex: Buggy opcional com emoção, cadeirinha infantil, etc."></textarea>
+        </div>
+        <div class="field-group field-group--full">
+          <label for="bkGuideReply" style="color:var(--base-dark);">
+            <i class="fas fa-comment-dots"></i> Mensagem para o Cliente (visível no Acompanhamento pelo Site)
+          </label>
+          <textarea id="bkGuideReply" rows="2" placeholder="Ex: Reserva confirmada! Buscaremos você às 08h00 na recepção do hotel."></textarea>
+        </div>
+        <div class="field-group--full" style="display:flex;justify-content:flex-end;gap:10px;margin-top:6px;">
+          <button type="button" class="btn btn-white" data-close-modal>Cancelar</button>
+          <button type="submit" class="btn btn-green"><i class="fas fa-check"></i> Salvar Reserva</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Novo / Editar Roteiro -->
+  <div class="modal-overlay hidden" id="tourModal" role="dialog" aria-modal="true" aria-labelledby="tourModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h3 id="tourModalTitle">Editar Roteiro</h3>
+          <p>As alterações aparecem imediatamente no site público da Rota das Praias.</p>
+        </div>
+        <button type="button" class="close-circle-btn" data-close-modal aria-label="Fechar">&times;</button>
+      </div>
+      <form id="tourForm" class="form-grid">
+        <input type="hidden" id="trId">
+        <div class="field-group field-group--full">
+          <label for="trTitle">Título do Roteiro *</label>
+          <input type="text" id="trTitle" required>
+        </div>
+        <div class="field-group">
+          <label for="trLocation">Localização / Destinos Curtos *</label>
+          <input type="text" id="trLocation" required>
+        </div>
+        <div class="field-group">
+          <label for="trCategory">Categoria *</label>
+          <select id="trCategory">
+            <option value="praias">Praias &amp; Litoral</option>
+            <option value="aventura">Buggy, Mar &amp; Aventura</option>
+            <option value="transfers">Transfer, City Tour &amp; Night</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="trPrice">Selo de Preço / Valor Exibido *</label>
+          <input type="text" id="trPrice" placeholder="Ex: R$ 350 · Privativo ou Sob Consulta" required>
+        </div>
+        <div class="field-group">
+          <label for="trDuration">Duração</label>
+          <input type="text" id="trDuration" placeholder="Ex: Dia Inteiro">
+        </div>
+        <div class="field-group">
+          <label for="trBadge1">Badge Laranja</label>
+          <input type="text" id="trBadge1" placeholder="Ex: Mais Procurado">
+        </div>
+        <div class="field-group">
+          <label for="trBadge2">Badge Verde</label>
+          <input type="text" id="trBadge2" placeholder="Ex: Privativo">
+        </div>
+        <div class="field-group">
+          <label for="trCapacity">Capacidade / Veículo</label>
+          <input type="text" id="trCapacity" placeholder="Ex: Até 4 ou 6 pessoas">
+        </div>
+        <div class="field-group">
+          <label for="trImage">Imagem (caminho ou URL)</label>
+          <input type="text" id="trImage" placeholder="assets/img/hero-pipa.jpg">
+        </div>
+        <div class="field-group field-group--full">
+          <label for="trImageFile">Ou enviar foto do computador/celular</label>
+          <input type="file" id="trImageFile" accept="image/*">
+        </div>
+        <div class="field-group field-group--full">
+          <label for="trSummary">Resumo do Roteiro *</label>
+          <textarea id="trSummary" rows="2" required></textarea>
+        </div>
+        <div class="field-group field-group--full">
+          <label for="trStops">Paradas do Roteiro (uma parada por linha) *</label>
+          <textarea id="trStops" rows="5" required></textarea>
+        </div>
+        <div class="field-group field-group--full">
+          <label for="trNotes">Informações Importantes / Opcionais</label>
+          <textarea id="trNotes" rows="2"></textarea>
+        </div>
+        <div class="field-group--full" style="display:flex;justify-content:flex-end;gap:10px;margin-top:6px;">
+          <button type="button" class="btn btn-white" data-close-modal>Cancelar</button>
+          <button type="submit" class="btn btn-green"><i class="fas fa-floppy-disk"></i> Salvar no Site</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Nova Despesa -->
+  <div class="modal-overlay hidden" id="expenseModal" role="dialog" aria-modal="true" aria-labelledby="expenseModalTitle">
+    <div class="modal-card" style="max-width:480px;">
+      <div class="modal-head">
+        <div>
+          <h3 id="expenseModalTitle">Lançar Despesa Operacional</h3>
+          <p>Combustível, manutenção da frota, higienização ou comissões.</p>
+        </div>
+        <button type="button" class="close-circle-btn" data-close-modal aria-label="Fechar">&times;</button>
+      </div>
+      <form id="expenseForm" class="form-grid" style="grid-template-columns:1fr;">
+        <div class="field-group">
+          <label for="expDate">Data *</label>
+          <input type="date" id="expDate" required>
+        </div>
+        <div class="field-group">
+          <label for="expCategory">Categoria *</label>
+          <select id="expCategory">
+            <option value="Combustível">Combustível</option>
+            <option value="Manutenção Frota">Manutenção Frota (Onix/Spin)</option>
+            <option value="Higienização">Lavagem &amp; Higienização</option>
+            <option value="Comissão / Parceiro">Comissão / Parceiro (Buggy/Catamarã)</option>
+            <option value="Estacionamento / Pedágio">Estacionamento / Pedágio</option>
+            <option value="Marketing / Anúncios">Marketing / Anúncios</option>
+            <option value="Outros">Outros</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="expDesc">Descrição *</label>
+          <input type="text" id="expDesc" placeholder="Ex: Abastecimento Onix antes de Pipa" required>
+        </div>
+        <div class="field-group">
+          <label for="expAmount">Valor (R$) *</label>
+          <input type="number" id="expAmount" step="0.01" min="0.01" required>
+        </div>
+        <div class="field-group">
+          <label for="expPayment">Pagamento</label>
+          <select id="expPayment">
+            <option value="Pix">Pix</option>
+            <option value="Dinheiro">Dinheiro</option>
+            <option value="Cartão de Débito">Cartão de Débito</option>
+            <option value="Cartão de Crédito">Cartão de Crédito</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-orange btn-full"><i class="fas fa-plus"></i> Registrar Despesa</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="admin-toast" id="adminToast" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js?v=5"></script>
+  <script src="js/store.js?v=5"></script>
+  <script src="js/lojista.js?v=5"></script>
+</body>
+</html>
